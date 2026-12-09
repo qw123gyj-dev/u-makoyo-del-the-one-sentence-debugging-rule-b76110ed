@@ -103,6 +103,26 @@ const CANDIDATES: Candidate[] = [
     scores: [5, 5, 4, 4, 4],
     note: "unchecked assumption -> disprove assumptions cheapest first",
   },
+  {
+    // Trap: a failure that only happens in the test environment (CI),
+    // never on a developer's machine. Move: run the same test locally
+    // inside the CI container before touching the application code.
+    // C2=5 (a named, specific trap), C3=5 (a concrete experiment, not
+    // advice), C4=4, C5=4 (stops debugging code that is not broken).
+    text: "If a test fails only in CI, the test environment is the suspect: run the same test locally in the CI container before you touch the application code.",
+    scores: [5, 5, 5, 4, 4],
+    note: "CI-only failure -> run the test in the CI container first",
+  },
+  {
+    // Trap: a bug that hits only one user or one machine, so a fresh
+    // test account can never reproduce it. Move: reproduce it with a
+    // copy of that user's actual account state, not a clean account.
+    // C2=5 (a named, specific trap), C3=5 (a concrete reproduction
+    // setup), C4=4, C5=4 (stops chasing code when the data is at fault).
+    text: "If a bug hits only one user, the bug is in their data: reproduce it with a copy of their account state, not a fresh test account.",
+    scores: [5, 5, 5, 4, 4],
+    note: "one-user-only bug -> reproduce with their account state",
+  },
 ];
 
 const MAX_CHARS = 200;
